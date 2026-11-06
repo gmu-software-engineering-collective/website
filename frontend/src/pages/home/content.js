@@ -1,6 +1,15 @@
 // Text and links for the home page. Copy comes from the Club Overview and the
 // Club Design Document; update it there first, then here.
 
+import discordIcon from "../../assets/tools/discord.svg";
+import djangoIcon from "../../assets/tools/django.svg";
+import dockerIcon from "../../assets/tools/docker.svg";
+import figmaIcon from "../../assets/tools/figma.svg";
+import githubIcon from "../../assets/tools/github.svg";
+import githubactionsIcon from "../../assets/tools/githubactions.svg";
+import postgresqlIcon from "../../assets/tools/postgresql.svg";
+import reactIcon from "../../assets/tools/react.svg";
+
 // TODO: replace with the club's permanent Discord invite link
 export const DISCORD_INVITE_URL = "https://discord.gg/REPLACE_ME";
 export const GITHUB_URL = "https://github.com/gmu-software-engineering-collective";
@@ -13,7 +22,17 @@ export const NAV_LINKS = [
   { id: "pods", label: "Pods" },
 ];
 
-export const TOOLS = ["GitHub", "React", "Django", "PostgreSQL", "Docker", "GitHub Actions", "Figma", "Discord"];
+// One-color logos from Simple Icons; each mark belongs to its company
+export const TOOLS = [
+  { name: "GitHub", icon: githubIcon },
+  { name: "React", icon: reactIcon },
+  { name: "Django", icon: djangoIcon },
+  { name: "PostgreSQL", icon: postgresqlIcon },
+  { name: "Docker", icon: dockerIcon },
+  { name: "GitHub Actions", icon: githubactionsIcon },
+  { name: "Figma", icon: figmaIcon },
+  { name: "Discord", icon: discordIcon },
+];
 
 export const ABOUT = {
   intro: "Leaders facilitate, they don't lecture. Everything is written down, so anyone can catch up and the club outlives its founders.",

@@ -1,5 +1,19 @@
 import { DISCORD_INVITE_URL, TOOLS } from "./content";
 
+// The marquee shows the list twice; the copy is hidden from screen readers
+function ToolList({ hidden = false }) {
+  return (
+    <ul className="tool-strip__list" aria-hidden={hidden || undefined}>
+      {TOOLS.map((tool) => (
+        <li className="tool-strip__item" key={tool.name}>
+          <img src={tool.icon} alt="" width="20" height="20" />
+          {tool.name}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function HeroSection() {
   return (
     <section className="hero" id="top">
@@ -20,12 +34,13 @@ function HeroSection() {
         </div>
 
         <div className="tool-strip">
-          <p>Tools we build with</p>
-          <ul>
-            {TOOLS.map((tool) => (
-              <li key={tool}>{tool}</li>
-            ))}
-          </ul>
+          <p className="tool-strip__label">Tools we build with</p>
+          <div className="tool-strip__viewport">
+            <div className="tool-strip__track">
+              <ToolList />
+              <ToolList hidden />
+            </div>
+          </div>
         </div>
       </div>
     </section>
