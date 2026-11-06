@@ -542,73 +542,169 @@ h3 {
   text-align: center;
 }
 
-/* How we work: review window */
+/* How we work: an example design review, laid out like a pull request */
 
-.review-window {
+.callout--bar {
+  padding: 4px 0 4px 18px;
+  border: 0;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0;
+  background: none;
+}
+
+.review {
   margin-top: 36px;
-  padding: 14px;
-  border: 2px solid var(--color-accent);
-  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
   background: var(--color-surface);
-  box-shadow: 14px 14px 0 color-mix(in srgb, var(--color-accent) 18%, transparent);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.85);
 }
 
-.review-window__body {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr) 240px;
-  gap: 16px;
-}
-
-.steps {
+.review__header {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.review__title {
+  font: 600 16px var(--font-sans);
+}
+
+.review__title span {
+  color: var(--color-text-subtle);
+  font-weight: 400;
+}
+
+.review__badge {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #238636;
+  color: #ffffff;
+  font: 600 12px var(--font-sans);
+}
+
+.review__branch {
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.review__branch code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  color: var(--color-accent);
+  font: 12px var(--font-mono);
+}
+
+/* Steps on top; diagram on the left; explanation and feedback on the right */
+.review__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  grid-template-areas:
+    "steps steps"
+    "canvas explain"
+    "canvas feedback";
+  align-items: start;
+  gap: 16px;
+  padding: 14px;
+}
+
+.review__steps {
+  grid-area: steps;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin: 0;
-  padding: 8px 0 0;
+  padding: 0;
   list-style: none;
 }
 
-.steps li {
-  padding: 6px 10px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 999px;
+.review__steps li {
   color: var(--color-text-muted);
-  font: 500 12px var(--font-mono);
-  text-align: center;
+  font: 500 13px var(--font-mono);
 }
 
-.steps li.is-active {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+.review__steps li:not(:last-child)::after {
+  content: "›";
+  margin-left: 10px;
+  color: var(--color-text-subtle);
+}
+
+.review__steps li.is-active {
+  color: var(--color-accent);
   font-weight: 700;
 }
 
-.canvas {
+.review__canvas {
+  grid-area: canvas;
+  min-width: 0;
+  margin: 0;
   padding: 12px 14px 16px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-bg);
 }
 
-.canvas__bar {
-  margin: 0 0 10px;
-  color: var(--color-text-muted);
-  font: 500 13px var(--font-mono);
+.review__tab {
+  display: inline-flex;
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--color-surface-raised);
+  font: 500 12px var(--font-mono);
 }
 
-.diagram-placeholder {
+.review__diagram {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+  background: #ffffff;
+  cursor: zoom-in;
+}
+
+.review__diagram-inner {
+  position: relative;
+  display: block;
+}
+
+.review__diagram img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.review__pin {
+  position: absolute;
   display: grid;
   place-items: center;
-  min-height: 300px;
-  border: 2px dashed var(--color-border-strong);
-  border-radius: var(--radius);
-  color: var(--color-text-subtle);
-  font: 500 15px var(--font-mono);
-  text-align: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #ffffff;
+  font: 700 13px var(--font-mono);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 30%, transparent);
+  transform: translate(-50%, -50%);
 }
 
-.explain {
+.review__hint {
+  margin: 8px 0 0;
+  color: var(--color-text-subtle);
+  font: 11px var(--font-mono);
+  text-align: right;
+}
+
+.review__explain {
+  grid-area: explain;
+  min-width: 0;
   padding: 14px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -617,46 +713,99 @@ h3 {
   font-size: 14px;
 }
 
-.explain h3 {
+.review__explain h3 {
   margin: 0 0 6px;
   color: var(--color-text);
   font: 600 13px var(--font-mono);
 }
 
-.explain p {
+.review__explain p {
   margin: 0 0 12px;
 }
 
-.feedback {
-  margin-top: 14px;
-  padding: 18px 20px;
-  border: 1px solid var(--color-accent-line);
-  border-radius: var(--radius);
-  background: var(--color-accent-tint);
+.review__explain p:last-child {
+  margin-bottom: 0;
+}
+
+/* Feedback as pink sticky notes, like the notes in the diagram */
+.review__feedback {
+  grid-area: feedback;
+  padding: 4px 4px 10px;
   font-size: 15px;
 }
 
-.feedback h3 {
+.review__feedback h3 {
   margin: 0 0 8px;
   font-size: 15px;
 }
 
-.feedback p {
+.review__feedback p {
   margin: 0;
 }
 
-.feedback ol {
+.review__notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: note;
+}
+
+.review__notes li {
+  width: min(250px, 100%);
+  padding: 16px 18px;
+  background: #f9c2d9;
+  color: #1f1f1f;
+  box-shadow: 4px 6px 0 rgb(0 0 0 / 0.35);
+  counter-increment: note;
+  transform: rotate(-1.5deg);
+}
+
+.review__notes li:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+.review__notes li::before {
+  content: counter(note);
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #1f1f1f;
+  color: #ffffff;
+  font: 700 11px var(--font-mono);
+}
+
+/* Full-size diagram */
+.review-lightbox {
+  max-width: 96vw;
+  max-height: 94vh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.review-lightbox::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+
+.review-lightbox img {
+  display: block;
+  max-width: 94vw;
+  max-height: 88vh;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.review-lightbox p {
   margin: 10px 0 0;
-  padding-left: 20px;
-  color: var(--color-text-muted);
-}
-
-.feedback li {
-  margin-bottom: 8px;
-}
-
-.feedback strong {
-  color: var(--color-text);
+  color: #e6edf3;
+  font: 12px var(--font-mono);
+  text-align: center;
 }
 
 /* Projects */
@@ -1129,7 +1278,6 @@ h3 {
 /* Tablet */
 
 @media (max-width: 960px) {
-  .review-window__body,
   .about,
   .projects,
   .three-up,
@@ -1138,10 +1286,13 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .steps {
-    flex-direction: row;
-    flex-wrap: wrap;
-    padding: 0;
+  .review__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "steps"
+      "canvas"
+      "explain"
+      "feedback";
   }
 
   .phases {

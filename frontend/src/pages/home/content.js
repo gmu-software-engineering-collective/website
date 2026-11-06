@@ -50,6 +50,23 @@ export const DIFFERENCES = [
 
 export const WORKFLOW_STEPS = ["Issue", "Design", "Review", "Ship"];
 
+// Example design review shown in "Build Real Software, Then Get It Reviewed".
+// Each feedback item has a numbered pin placed on the matching note in the diagram (x, y in % of the image).
+export const REVIEW_EXAMPLE = {
+  title: "Design: file upload service",
+  number: 12,
+  branch: "design-upload",
+  explanation:
+    "Uploads go through API Gateway and a Lambda that validates each file and stores it in S3. S3 sends an event on each upload and the file's metadata is saved in DynamoDB. Downloads read the metadata, fetch the file, and serve it through a CDN.",
+  decision:
+    "Serverless functions with S3 storage, because the brief puts low storage cost ahead of upload speed for files up to 10 MB.",
+  feedbackIntro: "Clear design, and the storage choice fits the cost constraint. Two questions before this merges:",
+  feedback: [
+    { topic: "APIs", question: "can the upload and download APIs be simplified?", pin: { x: "33.9%", y: "36.7%" } },
+    { topic: "Metadata", question: "how do the APIs talk to the metadata database?", pin: { x: "64.2%", y: "60.1%" } },
+  ],
+};
+
 export const PROJECT_FEATURES = [
   "Public homepage",
   "Project showcase",
