@@ -271,7 +271,7 @@ h3 {
 
 .hero {
   position: relative;
-  padding: 96px 0 56px;
+  padding: 96px 0 0;
   text-align: center;
   isolation: isolate;
 }
@@ -434,7 +434,7 @@ h3 {
   box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--color-accent) 45%, transparent);
 }
 
-/* About: Mission / Vision / Different cards with a bold border and offset shadow */
+/* About: Mission / Vision / Different cards; each icon sits on the card's top edge */
 
 .about__intro {
   max-width: 640px;
@@ -443,39 +443,49 @@ h3 {
   text-align: center;
 }
 
+.section--after-hero {
+  padding-top: 40px; /* 48px below the tools strip, counting its own 8px */
+}
+
 .about {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 32px;
+  gap: 72px 24px; /* row gap leaves room for the icons when cards stack */
+  margin-top: 72px;
 }
 
 .about-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  padding: 26px;
-  border: 2px solid var(--color-accent);
+  padding: 60px 26px 26px;
+  border: 1px solid var(--color-border-strong);
   background: var(--color-surface);
-  box-shadow: 6px 6px 0 var(--color-accent);
+  box-shadow: 6px 6px 0 var(--color-border-strong);
   text-align: center;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .about-card:hover {
   transform: translateY(-3px);
-  box-shadow: 6px 6px 0 var(--color-accent), 0 18px 40px -16px rgb(var(--ink) / 0.35);
+  box-shadow: 6px 6px 0 var(--color-border-strong), 0 18px 40px -16px rgb(var(--ink) / 0.35);
 }
 
 .about-card__icon {
+  position: absolute;
+  top: 0;
+  left: 50%;
   display: grid;
   place-items: center;
   width: 80px;
   height: 80px;
   padding: 12px;
+  border: 1px solid var(--color-border-strong);
   border-radius: 50%;
-  background: var(--color-surface-raised);
+  background: var(--color-surface);
+  transform: translate(-50%, -50%);
 }
 
 .about-card__icon img {

@@ -18,7 +18,7 @@ function AboutCard({ icon, title, children }) {
 // Short version here; the full About page comes later behind "Learn more"
 function AboutSection() {
   return (
-    <section className="section" id="about">
+    <section className="section section--after-hero" id="about">
       <div className="container">
         <h2 className="section__title">About SEC</h2>
         <p className="about__intro">{ABOUT.intro}</p>
