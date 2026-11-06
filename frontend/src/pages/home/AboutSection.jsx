@@ -3,14 +3,23 @@ import missionIcon from "../../assets/about/mission.png";
 import visionIcon from "../../assets/about/vision.png";
 import { ABOUT, DIFFERENCES } from "./content";
 
-function AboutCard({ icon, title, children }) {
+// Each card looks like a small terminal window with a file name in its top bar
+function AboutCard({ file, icon, title, children }) {
   return (
     <article className="about-card">
-      <span className="about-card__icon">
-        <img src={icon} alt="" width="56" height="56" />
-      </span>
-      <h3>{title}</h3>
-      {children}
+      <div className="about-card__bar" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <span>~/sec/{file}</span>
+      </div>
+      <div className="about-card__body">
+        <h3 className="about-card__title">
+          <img className="about-card__icon" src={icon} alt="" width="40" height="40" />
+          {title}
+        </h3>
+        {children}
+      </div>
     </article>
   );
 }
@@ -24,14 +33,14 @@ function AboutSection() {
         <p className="about__intro">{ABOUT.intro}</p>
 
         <div className="about">
-          <AboutCard icon={missionIcon} title="Mission">
+          <AboutCard file="mission.md" icon={missionIcon} title="Mission">
             <p>{ABOUT.mission}</p>
           </AboutCard>
-          <AboutCard icon={visionIcon} title="Vision">
+          <AboutCard file="vision.md" icon={visionIcon} title="Vision">
             <p>{ABOUT.vision}</p>
           </AboutCard>
-          <AboutCard icon={differentIcon} title="What makes us different">
-            <ul className="about-card__checks">
+          <AboutCard file="different.md" icon={differentIcon} title="What makes us different">
+            <ul className="about-card__list">
               {DIFFERENCES.map((item) => (
                 <li key={item}>{item}</li>
               ))}

@@ -73,7 +73,7 @@ h3 {
 }
 
 /* The line icons are drawn in black; flip them to white on the dark theme */
-.about-card__icon img,
+.about-card__icon,
 .tool-strip__item img {
   filter: invert(1);
 }
@@ -430,7 +430,7 @@ h3 {
   box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--color-accent) 45%, transparent);
 }
 
-/* About: Mission / Vision / Different cards; each icon sits on the card's top edge */
+/* About: Mission / Vision / Different cards, styled as terminal windows */
 
 .about__intro {
   max-width: 640px;
@@ -446,53 +446,68 @@ h3 {
 .about {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 72px 24px; /* row gap leaves room for the icons when cards stack */
-  margin-top: 72px;
+  gap: 24px;
+  max-width: 860px;
+  margin: 40px auto 0;
 }
 
 .about-card {
-  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 60px 26px 26px;
-  border: 1px solid var(--color-border-strong);
-  background: var(--color-surface);
-  box-shadow: 6px 6px 0 var(--color-border-strong);
-  text-align: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--color-border);
+  background: linear-gradient(180deg, var(--color-surface-raised), var(--color-bg));
+  transition: border-color 0.2s ease;
 }
 
 .about-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 6px 6px 0 var(--color-border-strong), 0 18px 40px -16px rgb(var(--ink) / 0.35);
+  border-color: var(--color-accent);
+}
+
+/* Terminal window bar: three dots and a file name */
+.about-card__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-sunken);
+  color: var(--color-text-subtle);
+  font: 11px var(--font-mono);
+}
+
+.about-card__bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+
+.about-card__bar span {
+  margin-left: 8px;
+}
+
+.about-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 26px 26px;
+}
+
+.about-card__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 18px;
 }
 
 .about-card__icon {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 80px;
-  height: 80px;
-  padding: 12px;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 50%;
-  background: var(--color-surface);
-  transform: translate(-50%, -50%);
-}
-
-.about-card__icon img {
-  width: 100%;
-  height: 100%;
+  flex: none;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
-}
-
-.about-card h3 {
-  margin: 0;
-  font-size: 18px;
 }
 
 .about-card p {
@@ -500,27 +515,27 @@ h3 {
   color: var(--color-text-muted);
 }
 
-.about-card__checks {
+.about-card__list {
   display: grid;
   gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
-  text-align: left;
 }
 
-.about-card__checks li {
+.about-card__list li {
   position: relative;
   padding-left: 26px;
 }
 
-.about-card__checks li::before {
-  content: "✓";
+.about-card__list li::before {
+  content: "→";
   position: absolute;
   left: 0;
   color: var(--color-accent);
   font-weight: 700;
 }
+
 
 .about__more {
   margin: 32px 0 0;
