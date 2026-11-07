@@ -81,27 +81,38 @@ export const PROJECTS = [
   },
 ];
 
+// Week-one steps, in order. Shown as a terminal script in Start Here.
 export const START_HERE = [
   {
-    badge: "10",
-    title: "Engineering Principles",
-    text: "Ten rules every member follows. Reading them takes about five minutes.",
-    link: "Read the principles",
-    href: "#",
+    title: "Join the Discord",
+    text: "Where pods meet, questions get answered, and work gets assigned.",
+    link: "join the server",
+    href: DISCORD_INVITE_URL,
   },
   {
-    badge: "#1",
-    title: "Good First Issues",
-    text: "Small tasks, usually under fifteen minutes, so your first pull request happens in week one.",
-    link: "Browse issues",
-    href: "#",
-  },
-  {
-    badge: "▶",
-    title: "Workshops",
-    text: "A ten-step format, scheduled right before we build the thing it teaches.",
-    link: "See the schedule",
+    title: "Go to Workshop 1",
+    text: "How our workflow works: the board, issues, branches, and pull requests.",
+    link: "see the schedule",
     href: "#learning",
+  },
+  {
+    // TODO: link the setup guide once it exists
+    title: "Set up your machine",
+    text: "Git, Node, Python, and the club repo running on your laptop.",
+    link: "open the setup guide",
+    href: "#",
+  },
+  {
+    title: "Read the principles",
+    text: "Ten rules every member follows. Reading them takes about five minutes.",
+    link: "read the principles",
+    href: "#",
+  },
+  {
+    title: "Pick a good first issue",
+    text: "Small tasks, usually under fifteen minutes, so your first pull request happens in week one.",
+    link: "browse issues",
+    href: "#",
   },
 ];
 
