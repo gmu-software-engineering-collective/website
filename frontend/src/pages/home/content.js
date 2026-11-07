@@ -48,7 +48,7 @@ export const DIFFERENCES = [
 ];
 
 
-export const WORKFLOW_STEPS = ["Issue", "Design", "Review", "Ship"];
+export const WORKFLOW_STEPS = ["Issue", "Design", "Pull request", "Review", "Merge"];
 
 // Example design review shown in "Build Real Software, Then Get It Reviewed".
 // Each feedback item has a numbered pin placed on the matching note in the diagram (x, y in % of the image).

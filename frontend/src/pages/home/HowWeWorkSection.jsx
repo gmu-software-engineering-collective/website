@@ -80,10 +80,16 @@ function HowWeWorkSection() {
     <section className="section" id="how-we-work">
       <div className="container">
         <h2 className="section__title">Build Real Software, Then Get It Reviewed</h2>
-        <p className="callout callout--bar">
-          Every change starts as an issue, gets designed, goes through a pull request, and is
-          reviewed by a teammate before it merges. You learn by doing the whole loop, not by watching.
-        </p>
+        <div className="review-intro">
+          <ol className="flow" aria-label="Every change goes through">
+            {WORKFLOW_STEPS.map((step) => (
+              <li key={step}>
+                <span className="flow__step">{step}</span>
+              </li>
+            ))}
+          </ol>
+          <p>You don&apos;t watch the process, you run it.</p>
+        </div>
 
         <div className="review">
           <ReviewHeader />

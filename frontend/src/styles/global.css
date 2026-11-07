@@ -545,12 +545,47 @@ h3 {
 
 /* How we work: an example design review, laid out like a pull request */
 
-.callout--bar {
-  padding: 4px 0 4px 18px;
-  border: 0;
-  border-left: 3px solid var(--color-accent);
-  border-radius: 0;
-  background: none;
+/* Intro: the workflow as chips joined by arrows, then one short line */
+.review-intro {
+  max-width: 720px;
+  margin: 18px auto 0;
+  text-align: center;
+}
+
+.review-intro p {
+  margin: 10px 0 0;
+  color: var(--color-text-muted);
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.flow li + li::before {
+  content: "⟶";
+  content: "⟶" / ""; /* decorative: screen readers skip the arrow */
+  color: var(--color-text-subtle);
+}
+
+.flow__step {
+  padding: 2px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  background: var(--color-surface);
+  font: 500 13px var(--font-mono);
 }
 
 .review {
