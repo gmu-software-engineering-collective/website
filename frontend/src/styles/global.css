@@ -10,9 +10,10 @@
   --color-border: #30363d;
   --color-border-strong: #484f58;
 
-  --color-text: #e6edf3;
-  --color-text-muted: #9198a1;
-  --color-text-subtle: #6e7681;
+  /* All text is white; gray was too hard to read on the dark background */
+  --color-text: #ffffff;
+  --color-text-muted: #ffffff;
+  --color-text-subtle: #ffffff;
 
   --color-accent: #2f81f7;
   --color-accent-soft: #3fb950;
