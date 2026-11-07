@@ -67,21 +67,18 @@ export const REVIEW_EXAMPLE = {
   ],
 };
 
-export const PROJECT_FEATURES = [
-  "Public homepage",
-  "Project showcase",
-  "Workshop archive",
-  "Member profiles",
-  "Join form",
-  "Member dashboard (later)",
-];
-
-export const SEMESTER_PHASES = [
-  { name: "Foundation", weeks: "wk 1–3" },
-  { name: "Build", weeks: "wk 4–9" },
-  { name: "Integrate", weeks: "wk 10–12" },
-  { name: "Ship", weeks: "wk 13–15" },
-  { name: "Reflect", weeks: "wk 16" },
+// Projects to showcase; add one entry per project as pods build them.
+// status: "in-progress" | "shipped" | "planning". screenshot: an imported image, or null for an empty slot.
+export const PROJECTS = [
+  {
+    name: "SEC Website",
+    status: "in-progress",
+    summary:
+      "The club's official website, built from the ground up with our own engineering process. It's the training ground for every pod this semester.",
+    stack: ["React", "Vite", "Django", "PostgreSQL"],
+    repo: GITHUB_URL,
+    screenshot: null,
+  },
 ];
 
 export const START_HERE = [
