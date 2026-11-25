@@ -4,13 +4,12 @@ function PodsSection() {
   return (
     <section className="section" id="pods">
       <div className="container">
-        <h2 className="section__title">Pick Your Pod</h2>
-        <p className="section__lead">Every pod owns a slice of the system. Pick the one you want to learn.</p>
-        <div className="pod-row">
+        <h2 className="section__title">Pods</h2>
+        <p className="section__lead">Pick the part of the system you want to learn.</p>
+        <div className="pod-grid">
           {PODS.map((pod) => (
-            <article className="card pod-card" key={pod.name}>
-              <span className="pod-card__tag">{pod.name}</span>
-              <h3>{pod.title}</h3>
+            <article className="pod-card" key={pod.name}>
+              <h3>{pod.name}</h3>
               <p>{pod.text}</p>
               <ul>
                 {pod.includes.map((item) => <li key={item}>{item}</li>)}

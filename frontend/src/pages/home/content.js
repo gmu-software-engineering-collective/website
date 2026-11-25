@@ -139,25 +139,21 @@ export const WORKSHOP_TOPICS = [
 export const PODS = [
   {
     name: "Frontend",
-    title: "Pages people use",
     text: "UI components, pages, responsive layout, and design system implementation.",
     includes: ["Figma to code", "Accessible markup", "Client-side validation"],
   },
   {
     name: "Backend",
-    title: "APIs and data",
     text: "REST API design, business logic, authentication, and the database schema.",
     includes: ["Auth and permissions", "Database design", "Input validation"],
   },
   {
     name: "DevOps",
-    title: "Ship it safely",
     text: "CI/CD pipelines, Docker, deployment, environments, and secrets management.",
     includes: ["GitHub Actions", "Branch protection", "Staging and production"],
   },
   {
     name: "QA",
-    title: "Make it trustworthy",
     text: "Test suites, accessibility checks, mobile testing, and regression coverage.",
     includes: ["Test coverage review", "QA sprint before release", "Bug triage"],
   },
