@@ -15,7 +15,7 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Join Discord", href: DISCORD_INVITE_URL },
       { label: "Good First Issues", href: "#" },
-      { label: "Workshops", href: "#learning" },
+      { label: "Workshops", href: "#workshops" },
     ],
   },
   {

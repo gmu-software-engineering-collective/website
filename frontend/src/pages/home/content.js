@@ -92,7 +92,7 @@ export const START_HERE = [
     title: "Go to Workshop 1",
     text: "How our workflow works: the board, issues, branches, and pull requests.",
     link: "see the schedule",
-    href: "#learning",
+    href: "#workshops",
   },
   {
     // TODO: link the setup guide once it exists
@@ -115,19 +115,24 @@ export const START_HERE = [
   },
 ];
 
-export const PR_TEMPLATE_LINES = [
-  { text: "## Summary", kind: "heading" },
-  { text: "What changed and why.", kind: "comment" },
-  { text: "" },
-  { text: "## Linked issue", kind: "heading" },
-  { text: "Closes #12" },
-  { text: "" },
-  { text: "## Checklist", kind: "heading" },
-  { text: "- [x] Tests pass locally" },
-  { text: "- [x] CI pipeline passes" },
-  { text: "- [x] Documentation updated" },
-  { text: "- [x] No secrets committed" },
-  { text: "- [ ] Every acceptance criterion is met" },
+// Upcoming workshops, in date order. These are EXAMPLES for the layout:
+// replace them with the real semester plan before launch.
+// date: local time as "YYYY-MM-DDTHH:MM", or null while the date is TBA.
+export const WORKSHOPS = [
+  { date: "2027-01-28T18:00", title: "Git & GitHub flow", detail: "Your first real pull request", tag: "git", place: "Room TBA" },
+  { date: "2027-02-11T18:00", title: "REST APIs", detail: "Build the first project endpoints", tag: "API", place: "Room TBA" },
+  { date: "2027-02-25T18:00", title: "Database design", detail: "Users, projects, and roles in PostgreSQL", tag: "SQL", place: "Room TBA" },
+  { date: "2027-03-11T18:00", title: "Testing", detail: "Unit and integration tests", tag: "test", place: "Room TBA" },
+];
+
+// Topic areas workshops can cover; detail shows on hover
+export const WORKSHOP_TOPICS = [
+  { tag: "git", name: "Git & GitHub", detail: "Branches, pull requests, code review" },
+  { tag: "</>", name: "Frontend", detail: "Components, state, talking to an API" },
+  { tag: "API", name: "Backend & APIs", detail: "REST, routing, validation" },
+  { tag: "SQL", name: "Databases", detail: "Schema design, SQL, PostgreSQL" },
+  { tag: "auth", name: "Authentication", detail: "Sessions, tokens, passwords" },
+  { tag: "test", name: "Testing", detail: "Unit and integration tests" },
 ];
 
 // Club Design Document, section 1.3
