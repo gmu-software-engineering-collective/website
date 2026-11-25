@@ -10,8 +10,7 @@ import githubactionsIcon from "../../assets/tools/githubactions.svg";
 import postgresqlIcon from "../../assets/tools/postgresql.svg";
 import reactIcon from "../../assets/tools/react.svg";
 
-// TODO: replace with the club's permanent Discord invite link
-export const DISCORD_INVITE_URL = "https://discord.gg/REPLACE_ME";
+export const DISCORD_INVITE_URL = "https://discord.gg/vEAYKVGjg2";
 export const GITHUB_URL = "https://github.com/gmu-software-engineering-collective";
 
 export const NAV_LINKS = [
