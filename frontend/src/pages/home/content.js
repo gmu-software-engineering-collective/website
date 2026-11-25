@@ -18,7 +18,6 @@ export const NAV_LINKS = [
   { id: "about", label: "About" },
   { id: "how-we-work", label: "How We Work" },
   { id: "projects", label: "Projects" },
-  { id: "learning", label: "Learning" },
   { id: "pods", label: "Pods" },
 ];
 
@@ -115,37 +114,6 @@ export const START_HERE = [
     href: "#",
   },
 ];
-
-export const LEARNING_VALUES = [
-  {
-    name: "Research before implementation",
-    text: "every non-trivial feature starts with research notes and a clear recommendation.",
-  },
-  {
-    name: "Learning over ego",
-    text: "every pull request, workshop, and project is a learning artifact.",
-  },
-  {
-    name: "Teach it back",
-    text: "a member who learned something two weeks ago can teach it well, because the format does the heavy lifting.",
-  },
-];
-
-// Club Design Document, section 6.4
-export const WORKSHOPS = [
-  { topic: "How our engineering workflow works", detail: "The board, GitHub, issues, branches, pull requests" },
-  { topic: "Git and GitHub flow", detail: "Every member's first real pull request" },
-  { topic: "Writing good engineering tasks", detail: "Acceptance criteria and the Definition of Done" },
-  { topic: "Documentation for engineers", detail: "READMEs, ADRs, meeting notes, setup guides" },
-  { topic: "REST APIs from first principles", detail: "The first project endpoints" },
-  { topic: "Database design", detail: "Users, projects, and roles in PostgreSQL" },
-  { topic: "Authentication from scratch", detail: "Register and login, before reaching for a framework" },
-  { topic: "CI/CD basics", detail: "The pipeline that runs on every pull request" },
-  { topic: "Testing", detail: "Unit and integration tests, required before merge" },
-  { topic: "System design for the website", detail: "A full walkthrough of what we built" },
-];
-
-export const LEARNING_CYCLE = ["Learn", "Apply", "Refactor", "Teach", "Document"];
 
 export const PR_TEMPLATE_LINES = [
   { text: "## Summary", kind: "heading" },
