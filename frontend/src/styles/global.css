@@ -75,7 +75,8 @@ h3 {
 
 /* The line icons are drawn in black; flip them to white on the dark theme */
 .about-card__icon,
-.tool-strip__item img {
+.tool-strip__item img,
+.site-footer__social img {
   filter: invert(1);
 }
 
@@ -1419,30 +1420,32 @@ h3 {
   margin-top: 24px;
 }
 
-/* Footer */
+/* Footer: logo and social links left, two link columns right, then a bottom row */
 
 .site-footer {
   margin-top: var(--section-gap);
-  padding: 48px 0 40px;
+  padding: 48px 0 32px;
   border-top: 1px solid var(--color-border);
   background: var(--color-surface-sunken);
 }
 
-.site-footer__grid {
+.site-footer__main {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 32px 56px;
+}
+
+.site-footer__brand {
   display: grid;
-  grid-template-columns: 1.4fr repeat(3, 1fr);
-  gap: 32px;
+  gap: 14px;
+  align-content: start;
 }
 
-.site-footer__brand p {
-  margin: 6px 0 0;
-  color: var(--color-text-subtle);
-  font-size: 14px;
-}
-
-.site-footer h2 {
-  margin: 0 0 12px;
-  font-size: 14px;
+.site-footer__brand strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .site-footer ul {
@@ -1451,18 +1454,63 @@ h3 {
   list-style: none;
 }
 
+.site-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.site-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-footer__columns {
+  display: flex;
+  gap: 56px;
+}
+
+.site-footer h2 {
+  margin: 0 0 12px;
+  font: 600 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
 .site-footer li {
   margin-bottom: 8px;
 }
 
-.site-footer li a {
+.site-footer a {
   color: var(--color-text-muted);
   font-size: 14px;
   text-decoration: none;
 }
 
-.site-footer li a:hover {
+.site-footer a:hover {
   color: var(--color-text);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+  font-size: 13px;
+}
+
+.site-footer__bottom p {
+  margin: 0;
+}
+
+.site-footer__bottom a {
+  font-size: 13px;
 }
 
 /* Tablet */
@@ -1479,10 +1527,6 @@ h3 {
       "canvas"
       "explain"
       "feedback";
-  }
-
-  .site-footer__grid {
-    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -1548,8 +1592,7 @@ h3 {
 }
 
 @media (max-width: 520px) {
-  .differences li,
-  .site-footer__grid {
+  .differences li {
     grid-template-columns: 1fr;
   }
 
