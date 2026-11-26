@@ -90,7 +90,7 @@ h3 {
 
 /* Nav */
 
-/* Clear over the hero; once scrolled it turns solid with an accent line and a shadow */
+/* Glass with a thin line at the top of the page; once scrolled it floats as a pill */
 .site-nav {
   position: sticky;
   top: 0;
@@ -102,23 +102,29 @@ h3 {
 }
 
 .site-nav:not(.is-scrolled):not(.is-open) {
-  border-bottom-color: transparent;
-  background: transparent;
-  backdrop-filter: none;
+  border-bottom: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-surface) 60%, transparent);
 }
 
-/* Once scrolled, the nav floats as a rounded glass bar */
+/* Once scrolled, the nav floats as a glass pill */
 .site-nav.is-scrolled {
   max-width: 1180px;
   margin: 8px auto 0;
   border: 1px solid var(--color-border);
-  border-radius: 14px;
+  border-radius: 999px;
   background: color-mix(in srgb, var(--color-surface) 70%, transparent);
   box-shadow: 0 10px 28px -14px rgb(var(--ink) / 0.3);
 }
 
+.site-nav.is-scrolled .site-nav__inner {
+  padding-right: 20px;
+  padding-left: 28px;
+}
+
 .site-nav__inner {
   display: flex;
+  width: auto;
+  padding: 0 32px;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
@@ -139,7 +145,7 @@ h3 {
   display: block;
   flex: none;
   width: auto;
-  height: 20px;
+  height: 28px;
 }
 
 .site-nav__menu {
@@ -176,6 +182,25 @@ h3 {
 .site-nav__links a:hover::after,
 .site-nav__links a[aria-current="true"]::after {
   transform: scaleX(1);
+}
+
+/* Join button styled like a terminal command */
+.site-nav__join {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface-sunken);
+  color: var(--color-accent);
+  font: 600 13px var(--font-mono);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.2s ease;
+}
+
+.site-nav__join:hover {
+  border-color: var(--color-accent);
 }
 
 .site-nav__toggle {
@@ -1525,8 +1550,18 @@ h3 {
     font-weight: 700;
   }
 
-  .site-nav__menu .button {
+  .site-nav__join {
     margin-top: 14px;
+  }
+
+  .site-nav__inner,
+  .site-nav.is-scrolled .site-nav__inner {
+    padding: 0 24px;
+  }
+
+  /* Keep the floating pill off the screen edges */
+  .site-nav.is-scrolled {
+    margin: 8px 12px 0;
   }
 
   .hero {

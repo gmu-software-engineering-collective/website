@@ -50,7 +50,7 @@ function SiteHeader() {
     <header className={classNames} onKeyDown={(event) => event.key === "Escape" && closeMenu()}>
       <div className="container site-nav__inner">
         <a className="site-nav__brand" href="#top" aria-label="Software Engineering Collective, back to top">
-          <img className="site-nav__logo" src="/logo.svg" alt="" width="61" height="20" />
+          <img className="site-nav__logo" src="/logo.svg" alt="" width="86" height="28" />
         </a>
 
         <button
@@ -77,8 +77,8 @@ function SiteHeader() {
               </a>
             ))}
           </nav>
-          <a className="button button--small" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
-            Join SEC
+          <a className="site-nav__join" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
+            $ join sec
           </a>
         </div>
       </div>
