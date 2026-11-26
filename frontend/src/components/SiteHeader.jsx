@@ -49,9 +49,8 @@ function SiteHeader() {
   return (
     <header className={classNames} onKeyDown={(event) => event.key === "Escape" && closeMenu()}>
       <div className="container site-nav__inner">
-        <a className="site-nav__brand" href="#top">
+        <a className="site-nav__brand" href="#top" aria-label="Software Engineering Collective, back to top">
           <img className="site-nav__logo" src="/logo.svg" alt="" width="61" height="20" />
-          Software Engineering Collective
         </a>
 
         <button
