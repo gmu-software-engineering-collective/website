@@ -35,7 +35,7 @@ function SiteFooter() {
         <div className="site-footer__main">
           <div className="site-footer__brand">
             <strong>
-              <img src="/favicon.svg" alt="" width="28" height="28" />
+              <img src="/logo.svg" alt="" width="61" height="20" />
               Software Engineering Collective
             </strong>
             <ul className="site-footer__social">
