@@ -29,8 +29,8 @@ function ProjectCard({ project }) {
             <li key={tech}>{tech}</li>
           ))}
         </ul>
-        <a className="text-link project-card__link" href={project.repo} target="_blank" rel="noopener noreferrer">
-          View on GitHub →
+        <a className="btn-brutal project-card__link" href={project.repo} target="_blank" rel="noopener noreferrer">
+          View on GitHub
         </a>
       </div>
     </article>
@@ -52,8 +52,8 @@ function ProjectsSection() {
         </div>
 
         <p className="projects__more">
-          <a className="text-link" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-            All our code is public on GitHub →
+          <a className="btn-brutal btn-brutal--secondary" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+            All our code is public on GitHub
           </a>
         </p>
       </div>

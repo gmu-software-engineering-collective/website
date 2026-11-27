@@ -261,34 +261,35 @@ h3 {
   justify-content: center;
 }
 
-.button {
+/* Neobrutalist buttons: green fill, 2px black border, hard shadow; they press into the shadow on hover */
+.btn-brutal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 11px 22px;
-  border: 2px solid var(--color-accent);
-  border-radius: 0;
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font: 600 13px var(--font-mono);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 2px solid #000000;
+  background: #4ade80;
+  box-shadow: 3px 3px 0 #000000;
+  color: #000000;
+  font: 700 14px var(--font-heading);
   text-decoration: none;
+  transition: translate 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.button:hover {
-  filter: brightness(1.1);
+.btn-brutal--secondary {
+  background: #ffffff;
 }
 
-.button--secondary {
-  background: transparent;
-  color: var(--color-accent);
+.btn-brutal:hover {
+  translate: 1.5px 1.5px;
+  box-shadow: 1.5px 1.5px 0 #000000;
+  background: #1ac2ff;
 }
 
-.button--small {
-  min-height: 36px;
-  padding: 6px 14px;
+.btn-brutal:active {
+  translate: 3px 3px;
+  box-shadow: 0 0 0 #000000;
 }
 
 .text-link {
@@ -528,35 +529,10 @@ h3 {
   padding-left: 20px;
 }
 
-/* The button presses into its shadow on hover and click */
-.about-card__button {
+/* The card's button sits at the bottom */
+.about-card .btn-brutal {
   align-self: flex-start;
   margin-top: auto;
-  padding: 5px 12px;
-  border: 3px solid var(--brutal-ink, #000000);
-  background: var(--brutal-button, #4ade80);
-  box-shadow: 3px 3px 0 var(--brutal-ink, #000000);
-  color: #000000;
-  font: 700 14px var(--font-mono);
-  text-decoration: none;
-  transition: translate 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.about-card__button:hover {
-  translate: 1.5px 1.5px;
-  box-shadow: 1.5px 1.5px 0 #000000;
-  background: var(--brutal-button-hover, #1ac2ff);
-}
-
-.about-card__button:active {
-  translate: 3px 3px;
-  box-shadow: 0 0 0 #000000;
-}
-
-.about-card__button--large {
-  display: inline-block;
-  padding: 8px 18px;
-  font-size: 15px;
 }
 
 .about__more {
@@ -969,6 +945,7 @@ h3 {
 
 .project-card__link {
   margin-top: auto;
+  align-self: flex-start;
 }
 
 .projects__more {
@@ -1685,7 +1662,7 @@ h3 {
   }
 
   .card,
-  .about-card__button,
+  .btn-brutal,
   .site-nav,
   .site-nav__links a::after {
     transition: none;

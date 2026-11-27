@@ -25,10 +25,10 @@ function HeroSection() {
           review, and ship real software together. No experience needed.
         </p>
         <div className="button-row button-row--center">
-          <a className="button" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
+          <a className="btn-brutal" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
             Join on Discord
           </a>
-          <a className="button button--secondary" href="#how-we-work">
+          <a className="btn-brutal btn-brutal--secondary" href="#how-we-work">
             See How We Work
           </a>
         </div>

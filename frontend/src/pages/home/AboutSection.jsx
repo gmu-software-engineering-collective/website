@@ -7,7 +7,7 @@ function AboutCard({ title, action, children }) {
       <h3 className="about-card__head">{title}</h3>
       <div className="about-card__body">
         {children}
-        <a className="about-card__button" href={action.href}>{action.label}</a>
+        <a className="btn-brutal" href={action.href}>{action.label}</a>
       </div>
     </article>
   );
@@ -38,7 +38,7 @@ function AboutSection() {
         </div>
 
         <p className="about__more">
-          <a className="about-card__button about-card__button--large" href="#">Learn more about SEC</a>
+          <a className="btn-brutal" href="#">Learn more about SEC</a>
         </p>
       </div>
     </section>
