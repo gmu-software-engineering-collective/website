@@ -124,16 +124,6 @@ export const WORKSHOPS = [
   { date: "2027-03-11T18:00", title: "Testing", detail: "Unit and integration tests", tag: "test", place: "Room TBA" },
 ];
 
-// Topic areas workshops can cover; detail shows on hover
-export const WORKSHOP_TOPICS = [
-  { tag: "git", name: "Git & GitHub", detail: "Branches, pull requests, code review" },
-  { tag: "</>", name: "Frontend", detail: "Components, state, talking to an API" },
-  { tag: "API", name: "Backend & APIs", detail: "REST, routing, validation" },
-  { tag: "SQL", name: "Databases", detail: "Schema design, SQL, PostgreSQL" },
-  { tag: "auth", name: "Authentication", detail: "Sessions, tokens, passwords" },
-  { tag: "test", name: "Testing", detail: "Unit and integration tests" },
-];
-
 // Club Design Document, section 1.3
 export const PODS = [
   {

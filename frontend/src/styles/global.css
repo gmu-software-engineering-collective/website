@@ -1045,314 +1045,131 @@ h3 {
   }
 }
 
-/* Workshops: Upcoming / Calendar tabs, then a one-line preview of topics */
+/* Workshops: the next one large, the ones after it in a compact list beside it */
 
 .workshops {
-  display: grid;
-  gap: 28px;
   margin-top: 32px;
 }
 
-.workshops__tabs {
-  display: flex;
-  gap: 4px;
-  border-bottom: 1px solid var(--color-border);
+.workshops__heading {
+  margin: 0 0 14px;
+  font-size: 18px;
 }
 
-.workshops__tabs button {
-  margin-bottom: -1px;
-  padding: 9px 14px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: none;
-  color: var(--color-text);
-  font: 600 14px var(--font-sans);
-  cursor: pointer;
-  opacity: 0.7;
-}
-
-.workshops__tabs button[aria-selected="true"] {
-  border-bottom-color: var(--color-accent);
-  opacity: 1;
-}
-
-.workshops__tabs button:focus-visible,
-.workshop-calendar__nav button:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.workshops__panel {
-  margin-top: 16px;
-}
-
-.workshop-cards {
+.workshops__layout {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
 }
 
-.workshop-card {
+.workshops__layout--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.workshops__later {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+/* Each workshop sits under a thin line instead of in a box */
+.workshop {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   min-width: 0;
-  padding: 18px 20px;
-  border: 1px solid var(--color-border-strong);
-  background: var(--color-surface);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
 }
 
-.workshop-card:hover {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 1px var(--color-accent);
+.workshop--later {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
 }
 
-/* A slot whose date isn't set yet */
-.workshop-card--tba {
-  border-style: dashed;
-}
-
-.workshop-card__top {
+.workshop__top {
   display: flex;
   align-items: flex-start;
   gap: 14px;
 }
 
-.workshop-card__heading {
+.workshop__heading {
   display: grid;
   gap: 6px;
   justify-items: start;
   min-width: 0;
 }
 
-.workshop-card h3 {
+.workshop--later .workshop__heading {
+  gap: 2px;
+}
+
+.workshop h4 {
   margin: 0;
   font-size: 17px;
 }
 
-.workshop-card p {
+.workshop--next h4 {
+  font-size: 26px;
+}
+
+.workshop p {
   margin: 0;
   font-size: 14px;
 }
 
-.workshop-card__tag {
+.workshop__tag {
   padding: 1px 8px;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid currentColor;
   border-radius: 999px;
   font: 11px var(--font-mono);
+  opacity: 0.85;
 }
 
-.workshop-card__meta {
+.workshop__meta {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
-  margin-top: auto !important;
-  padding-top: 4px;
   font: 12px var(--font-mono) !important;
 }
 
+/* Filled date block: green with the month on top */
 .date-block {
   display: grid;
   flex: none;
   place-content: center;
   width: 58px;
   height: 58px;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font: 700 20px/1 var(--font-mono);
   text-align: center;
 }
 
 .date-block small {
   margin-bottom: 3px;
-  color: var(--color-accent);
   font-size: 10px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-.date-block--tba {
-  font-size: 14px;
+.workshop--later .date-block {
+  width: 46px;
+  height: 46px;
+  font-size: 16px;
 }
 
-.workshop-calendar {
-  padding: 16px 18px 18px;
-  border: 1px solid var(--color-border-strong);
-  background: var(--color-surface);
-}
-
-.workshop-calendar__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.workshop-calendar__head h3 {
+.workshops__empty {
   margin: 0;
-  font-size: 15px;
-}
-
-.workshop-calendar__nav {
-  display: flex;
-  gap: 6px;
-}
-
-.workshop-calendar__nav button {
-  width: 30px;
-  height: 28px;
-  border: 1px solid var(--color-border-strong);
-  background: none;
-  color: var(--color-text);
-  cursor: pointer;
-}
-
-.workshop-calendar__nav button:hover {
-  border-color: var(--color-accent);
-}
-
-.workshop-calendar__grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  border-top: 1px solid var(--color-border);
-  border-left: 1px solid var(--color-border);
-}
-
-.workshop-calendar__weekday,
-.workshop-calendar__day {
-  border-right: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  font: 11px var(--font-mono);
-}
-
-.workshop-calendar__weekday {
-  padding: 6px 7px;
-  background: var(--color-surface-sunken);
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.workshop-calendar__day {
-  position: relative;
-  min-height: 56px;
-  padding: 5px 7px;
-}
-
-.workshop-calendar__day.is-outside {
-  opacity: 0.3;
-}
-
-.workshop-calendar__day.is-today {
-  box-shadow: inset 0 0 0 2px var(--color-border-strong);
-  font-weight: 700;
-}
-
-/* Workshop days get a dot */
-.workshop-calendar__day.has-workshop {
-  color: var(--color-accent);
-  font-weight: 700;
-}
-
-.workshop-calendar__day.has-workshop::after {
-  content: "";
-  position: absolute;
-  bottom: 6px;
-  left: 7px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-accent);
-}
-
-.workshop-calendar__empty {
-  position: absolute;
-  inset: 30px 0 0;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: color-mix(in srgb, var(--color-bg) 60%, transparent);
-  text-align: center;
-  pointer-events: none;
-}
-
-.workshop-calendar__empty p {
-  max-width: 300px;
-  margin: 0;
-  padding: 10px 14px;
-  border: 1px solid var(--color-border-strong);
-  background: var(--color-surface);
-  font-size: 14px;
-}
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* Topics: one line of text, each with a small tag; the detail shows on hover */
-.workshop-topics {
-  display: grid;
-  gap: 10px;
-}
-
-.workshop-topics p {
-  margin: 0;
-  font-size: 14px;
-}
-
-.workshop-topics ul {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.workshop-topics li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  white-space: nowrap;
-  cursor: default;
-}
-
-.workshop-topics li:not(:last-child)::after {
-  content: "·";
-  margin: 0 8px;
-  opacity: 0.5;
-}
-
-.workshop-topics__tag {
-  padding: 0 5px;
-  border-radius: 4px;
-  background: var(--color-accent-tint);
-  color: var(--color-accent);
-  font: 600 10.5px var(--font-mono);
+  color: var(--color-text-muted);
 }
 
 @media (max-width: 960px) {
-  .workshop-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 520px) {
-  .workshop-cards {
+  .workshops__layout {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .workshop-calendar {
-    padding: 12px;
-  }
-
-  .workshop-calendar__day {
-    min-height: 40px;
   }
 }
 
