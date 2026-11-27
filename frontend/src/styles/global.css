@@ -1173,51 +1173,67 @@ h3 {
   }
 }
 
-/* Pods: four plain cards in a row */
+/* Pods: the same neobrutalist window as the About cards, in each pod's pastel color */
 
 .pod-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 28px;
+  gap: 28px;
+  margin: 44px 0 0;
+  /* Room for the hard shadow */
+  padding: 0 12px 12px 0;
 }
 
 .pod-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   min-width: 0;
-  padding: 24px;
-  border: 1px solid var(--color-border-strong);
-  background: var(--color-surface);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+  border: 3px solid #000000;
+  border-radius: 14px;
+  background: var(--pod-color, #ffffff);
+  box-shadow: 12px 12px 0 #000000;
+  color: #000000;
+  font-family: var(--font-mono);
+  translate: -6px -6px;
 }
 
-.pod-card:hover {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 1px var(--color-accent);
+.pod-card__head {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-bottom: 3px solid #000000;
+  background: #000000;
+  color: #ffffff;
+  font: 700 14px var(--font-mono);
+}
+
+.pod-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .pod-card h3 {
   margin: 0;
-  font-size: 24px;
+  font: 800 24px var(--font-mono);
 }
 
 .pod-card p {
   margin: 0;
-  color: var(--color-text-muted);
-  font-size: 15px;
 }
 
 .pod-card ul {
+  display: grid;
+  gap: 6px;
   margin: 0;
-  padding-left: 18px;
-  color: var(--color-text-subtle);
-  font-size: 14px;
-}
-
-.pod-card li + li {
-  margin-top: 3px;
+  padding-left: 20px;
 }
 
 @media (max-width: 960px) {

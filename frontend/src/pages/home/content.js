@@ -125,24 +125,29 @@ export const WORKSHOPS = [
 ];
 
 // Club Design Document, section 1.3
+// color: each pod card's pastel fill
 export const PODS = [
   {
     name: "Frontend",
+    color: "#bde0fe",
     text: "UI components, pages, responsive layout, and design system implementation.",
     includes: ["Figma to code", "Accessible markup", "Client-side validation"],
   },
   {
     name: "Backend",
+    color: "#c7f9cc",
     text: "REST API design, business logic, authentication, and the database schema.",
     includes: ["Auth and permissions", "Database design", "Input validation"],
   },
   {
     name: "DevOps",
+    color: "#e2d4ff",
     text: "CI/CD pipelines, Docker, deployment, environments, and secrets management.",
     includes: ["GitHub Actions", "Branch protection", "Staging and production"],
   },
   {
     name: "QA",
+    color: "#ffd6c2",
     text: "Test suites, accessibility checks, mobile testing, and regression coverage.",
     includes: ["Test coverage review", "QA sprint before release", "Bug triage"],
   },
