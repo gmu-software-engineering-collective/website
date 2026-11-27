@@ -189,8 +189,9 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 12px;
+  padding: 6px 14px;
   border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
   background: var(--color-surface-sunken);
   color: var(--color-accent);
   font: 600 13px var(--font-mono);
@@ -462,49 +463,104 @@ h3 {
   padding-top: 40px; /* 48px below the tools strip, counting its own 8px */
 }
 
+/* Neobrutalist window cards; style adapted from Uiverse.io by vaibhavchandranv (MIT) */
 .about {
+  --brutal-ink: #000000;
+  --brutal-paper: #ffffff;
+  --brutal-button: #4ade80;
+  --brutal-button-hover: #1ac2ff;
+  --brutal-shadow: 12px;
+
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  gap: 28px;
   max-width: 860px;
-  margin: 40px auto 0;
+  margin: 44px auto 0;
+  /* Room for the hard shadow, so the row still looks centered */
+  padding: 0 var(--brutal-shadow) var(--brutal-shadow) 0;
 }
 
 .about-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 20px 26px 26px;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  transition: border-color 0.2s ease;
+  min-width: 0;
+  overflow: hidden;
+  border: 3px solid var(--brutal-ink);
+  border-radius: 14px;
+  background: var(--brutal-paper);
+  box-shadow: var(--brutal-shadow) var(--brutal-shadow) 0 var(--brutal-ink);
+  color: var(--brutal-ink);
+  font-family: var(--font-mono);
+  translate: calc(var(--brutal-shadow) / -2) calc(var(--brutal-shadow) / -2);
 }
 
-.about-card:hover {
-  border-color: var(--color-accent);
-}
-
-.about-card__title {
+.about-card__head {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
   margin: 0;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--color-border);
-  font-size: 22px;
+  padding: 6px 14px;
+  border-bottom: 3px solid var(--brutal-ink);
+  background: var(--brutal-ink);
+  color: var(--brutal-paper);
+  font: 700 14px var(--font-mono);
+}
+
+.about-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .about-card p {
   margin: 0;
-  color: var(--color-text-muted);
 }
 
 .about-card__list {
   display: grid;
-  gap: 4px;
+  gap: 6px;
   margin: 0;
-  padding-left: 18px;
+  padding-left: 20px;
+}
+
+/* The button presses into its shadow on hover and click */
+.about-card__button {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 5px 12px;
+  border: 3px solid var(--brutal-ink, #000000);
+  background: var(--brutal-button, #4ade80);
+  box-shadow: 3px 3px 0 var(--brutal-ink, #000000);
+  color: #000000;
+  font: 700 14px var(--font-mono);
+  text-decoration: none;
+  transition: translate 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.about-card__button:hover {
+  translate: 1.5px 1.5px;
+  box-shadow: 1.5px 1.5px 0 #000000;
+  background: var(--brutal-button-hover, #1ac2ff);
+}
+
+.about-card__button:active {
+  translate: 3px 3px;
+  box-shadow: 0 0 0 #000000;
+}
+
+.about-card__button--large {
+  display: inline-block;
+  padding: 8px 18px;
+  font-size: 15px;
 }
 
 .about__more {
-  margin: 32px 0 0;
+  margin: 36px 0 0;
   text-align: center;
 }
 
@@ -1489,7 +1545,8 @@ h3 {
 
 @media (max-width: 960px) {
   .about {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
   }
 
   .review__body {
@@ -1628,14 +1685,13 @@ h3 {
   }
 
   .card,
-  .about-card,
+  .about-card__button,
   .site-nav,
   .site-nav__links a::after {
     transition: none;
   }
 
-  .card:hover,
-  .about-card:hover {
+  .card:hover {
     transform: none;
   }
 }

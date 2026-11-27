@@ -1,10 +1,14 @@
 import { ABOUT, DIFFERENCES } from "./content";
 
-function AboutCard({ title, children }) {
+// A neobrutalist window: black title bar, white body, hard shadow, and one button
+function AboutCard({ title, action, children }) {
   return (
     <article className="about-card">
-      <h3 className="about-card__title">{title}</h3>
-      {children}
+      <h3 className="about-card__head">{title}</h3>
+      <div className="about-card__body">
+        {children}
+        <a className="about-card__button" href={action.href}>{action.label}</a>
+      </div>
     </article>
   );
 }
@@ -18,13 +22,13 @@ function AboutSection() {
         <p className="about__intro">{ABOUT.intro}</p>
 
         <div className="about">
-          <AboutCard title="Mission">
+          <AboutCard title="Mission" action={{ label: "See how we work", href: "#how-we-work" }}>
             <p>{ABOUT.mission}</p>
           </AboutCard>
-          <AboutCard title="Vision">
+          <AboutCard title="Vision" action={{ label: "See our projects", href: "#projects" }}>
             <p>{ABOUT.vision}</p>
           </AboutCard>
-          <AboutCard title="What makes us different">
+          <AboutCard title="What makes us different" action={{ label: "Join SEC", href: "#join" }}>
             <ul className="about-card__list">
               {DIFFERENCES.map((item) => (
                 <li key={item}>{item}</li>
@@ -34,7 +38,7 @@ function AboutSection() {
         </div>
 
         <p className="about__more">
-          <a className="text-link" href="#">Learn more about SEC →</a>
+          <a className="about-card__button about-card__button--large" href="#">Learn more about SEC</a>
         </p>
       </div>
     </section>
