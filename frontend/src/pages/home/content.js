@@ -65,20 +65,6 @@ export const REVIEW_EXAMPLE = {
   ],
 };
 
-// Projects to showcase; add one entry per project as pods build them.
-// status: "in-progress" | "shipped" | "planning". screenshot: an imported image, or null for an empty slot.
-export const PROJECTS = [
-  {
-    name: "SEC Website",
-    status: "in-progress",
-    summary:
-      "The club's official website, built from the ground up with our own engineering process. It's the training ground for every pod this semester.",
-    stack: ["React", "Vite", "Django", "PostgreSQL"],
-    repo: GITHUB_URL,
-    screenshot: null,
-  },
-];
-
 // Week-one steps, in order. Shown as a terminal script in Start Here.
 export const START_HERE = [
   {
