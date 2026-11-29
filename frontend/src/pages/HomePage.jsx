@@ -3,9 +3,7 @@ import AboutSection from "./home/AboutSection";
 import HowWeWorkSection from "./home/HowWeWorkSection";
 import ProjectsSection from "./home/ProjectsSection";
 import StartHereSection from "./home/StartHereSection";
-import LearningSection from "./home/LearningSection";
-import ProcessSection from "./home/ProcessSection";
-import PublicReposSection from "./home/PublicReposSection";
+import WorkshopsSection from "./home/WorkshopsSection";
 import PodsSection from "./home/PodsSection";
 import JoinSection from "./home/JoinSection";
 
@@ -17,9 +15,7 @@ function HomePage() {
       <HowWeWorkSection />
       <ProjectsSection />
       <StartHereSection />
-      <LearningSection />
-      <ProcessSection />
-      <PublicReposSection />
+      <WorkshopsSection />
       <PodsSection />
       <JoinSection />
     </main>

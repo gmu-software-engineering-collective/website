@@ -1,33 +1,45 @@
-import { DIFFERENCES } from "./content";
+import { ABOUT, DIFFERENCES } from "./content";
+
+// A neobrutalist window: black title bar, white body, hard shadow, and one button
+function AboutCard({ title, action, children }) {
+  return (
+    <article className="about-card">
+      <h3 className="about-card__head">{title}</h3>
+      <div className="about-card__body">
+        {children}
+        <a className="btn-brutal" href={action.href}>{action.label}</a>
+      </div>
+    </article>
+  );
+}
 
 // Short version here; the full About page comes later behind "Learn more"
 function AboutSection() {
   return (
-    <section className="section" id="about">
+    <section className="section section--after-hero" id="about">
       <div className="container">
         <h2 className="section__title">About SEC</h2>
-        <div className="about">
-          <div>
-            <p className="about__mission">
-              We're building a software engineering organization, not a coding club: a place where
-              students learn how real teams plan, design, build, review, and ship software together.
-            </p>
-            <p className="about__body">
-              Leaders are facilitators, not experts. Every decision is written down, so the club
-              outlives its founders and every new member can catch up without asking around.
-            </p>
-            <a className="text-link" href="#">Learn more about SEC →</a>
-          </div>
+        <p className="about__intro">{ABOUT.intro}</p>
 
-          <ul className="differences" aria-label="What makes us different">
-            {DIFFERENCES.map((item) => (
-              <li className="card" key={item.not}>
-                <span className="differences__not">{item.not}</span>
-                <span className="differences__is">{item.is}</span>
-              </li>
-            ))}
-          </ul>
+        <div className="about">
+          <AboutCard title="Mission" action={{ label: "See how we work", href: "#how-we-work" }}>
+            <p>{ABOUT.mission}</p>
+          </AboutCard>
+          <AboutCard title="Vision" action={{ label: "See our projects", href: "#projects" }}>
+            <p>{ABOUT.vision}</p>
+          </AboutCard>
+          <AboutCard title="What makes us different" action={{ label: "Join SEC", href: "#join" }}>
+            <ul className="about-card__list">
+              {DIFFERENCES.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </AboutCard>
         </div>
+
+        <p className="about__more">
+          <a className="btn-brutal" href="#">Learn more about SEC</a>
+        </p>
       </div>
     </section>
   );
