@@ -125,6 +125,11 @@ Start the server:
 # 4. Get published projects
 
     curl -i http://172.0.0.1:8000/api/projects
+    Open http://127.0.0.1:8000/admin/, log in, and add a project. A project is only returned by the API when **Published** is checked. It is unchecked by default.
+
+# 4. Get published projects
+
+    curl -i http://127.0.0.1:8000/api/projects
 
 Expected response: `HTTP/1.1 200 OK` with a JSON object containing a `projects` list, newest first. Unpublished projects are not included.
 
