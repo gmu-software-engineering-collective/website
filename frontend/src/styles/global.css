@@ -1,12 +1,12 @@
 /* Design tokens: change colors here, not in the rules below.
-   Approved look (theme labs, 2026-11): GitHub dimmed gray page with cards close
-   to it, high contrast borders, a green accent, Space Grotesk titles, Inter
+   Approved look (theme labs, 2026-11/12): near-black page with cards a step
+   lighter, high contrast borders, a green accent, Space Grotesk titles, Inter
    text, JetBrains Mono labels, a faint grid, sharp corners. */
 :root {
-  --color-bg: #22272e;
-  --color-surface: #282c33;
-  --color-surface-raised: #2b3036;
-  --color-surface-sunken: #1c2128;
+  --color-bg: #0a0a0a;
+  --color-surface: #101010;
+  --color-surface-raised: #141414;
+  --color-surface-sunken: #080808;
 
   --color-border: #727579;
   --color-border-strong: #999c9f;
@@ -128,7 +128,7 @@ h3 {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 68px;
+  min-height: 52px;
 }
 
 .site-nav__brand {
@@ -145,7 +145,7 @@ h3 {
   display: block;
   flex: none;
   width: auto;
-  height: 28px;
+  height: 24px;
 }
 
 .site-nav__menu {
@@ -156,8 +156,8 @@ h3 {
 
 .site-nav__links {
   display: flex;
-  gap: 26px;
-  font-size: 15px;
+  gap: 22px;
+  font-size: 14px;
 }
 
 /* Underline grows in on hover and stays on the section in view */
@@ -189,12 +189,12 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 14px;
+  padding: 4px 12px;
   border: 1px solid var(--color-border-strong);
   border-radius: 999px;
   background: var(--color-surface-sunken);
   color: var(--color-accent);
-  font: 600 13px var(--font-mono);
+  font: 600 12px var(--font-mono);
   text-decoration: none;
   white-space: nowrap;
   transition: border-color 0.2s ease;
@@ -308,9 +308,32 @@ h3 {
 
 .hero {
   position: relative;
-  padding: 96px 0 0;
+  padding: 96px 0 32px;
   text-align: center;
   isolation: isolate;
+}
+
+/* Code photo behind the hero, darkened and fading into the page (photo lab picks, 2026-12) */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero::before {
+  background: url("../assets/hero-code.jpg") top / cover no-repeat;
+}
+
+.hero::after {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-bg) 59.5%, transparent) 0%,
+    color-mix(in srgb, var(--color-bg) 70%, transparent) 55%,
+    var(--color-bg) 100%
+  );
 }
 
 .eyebrow {
