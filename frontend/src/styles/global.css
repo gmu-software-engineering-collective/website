@@ -3,10 +3,10 @@
    lighter, high contrast borders, a green accent, Space Grotesk titles, Inter
    text, JetBrains Mono labels, a faint grid, sharp corners. */
 :root {
-  --color-bg: #0a0a0a;
-  --color-surface: #101010;
-  --color-surface-raised: #141414;
-  --color-surface-sunken: #080808;
+  --color-bg: #1a1a1a;
+  --color-surface: #202020;
+  --color-surface-raised: #232323;
+  --color-surface-sunken: #151515;
 
   --color-border: #727579;
   --color-border-strong: #999c9f;
@@ -51,13 +51,21 @@ body {
   min-width: 320px;
   margin: 0;
   line-height: 1.5;
-  /* A faint grid across the page */
   background-color: var(--color-bg);
+}
+
+/* A faint 32px grid fixed to the screen, fading out toward the bottom of the screen */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image:
     linear-gradient(to right, rgb(var(--ink) / 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(var(--ink) / 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-attachment: fixed;
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, #000 10%, transparent 95%);
 }
 
 a {
@@ -313,7 +321,7 @@ h3 {
   isolation: isolate;
 }
 
-/* Code photo behind the hero, darkened and fading into the page (photo lab picks, 2026-12) */
+/* Flowing lines (rising diagonal) behind the hero, darker at the edges, fading into the page (background lab picks, 2026-12) */
 .hero::before,
 .hero::after {
   content: "";
@@ -324,16 +332,18 @@ h3 {
 }
 
 .hero::before {
-  background: url("../assets/hero-code.jpg") top / cover no-repeat;
+  background: url("../assets/hero-flow.jpg") center / cover no-repeat;
 }
 
 .hero::after {
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--color-bg) 59.5%, transparent) 0%,
-    color-mix(in srgb, var(--color-bg) 70%, transparent) 55%,
-    var(--color-bg) 100%
-  );
+  background:
+    linear-gradient(to bottom, transparent 60%, var(--color-bg) 100%),
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--color-bg) 33%, transparent) 0%,
+      color-mix(in srgb, var(--color-bg) 75%, transparent) 75%,
+      var(--color-bg) 100%
+    );
 }
 
 .eyebrow {
