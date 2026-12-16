@@ -321,7 +321,7 @@ h3 {
   isolation: isolate;
 }
 
-/* Flowing lines (rising diagonal) behind the hero, darker at the edges, fading into the page (background lab picks, 2026-12) */
+/* Contribution grid behind the hero, very dark with solid edges, fading into the page (background lab picks, 2026-12) */
 .hero::before,
 .hero::after {
   content: "";
@@ -332,7 +332,7 @@ h3 {
 }
 
 .hero::before {
-  background: url("../assets/hero-flow.jpg") center / cover no-repeat;
+  background: url("../assets/hero-contribution.jpg") bottom / cover no-repeat;
 }
 
 .hero::after {
@@ -340,8 +340,8 @@ h3 {
     linear-gradient(to bottom, transparent 60%, var(--color-bg) 100%),
     radial-gradient(
       ellipse at center,
-      color-mix(in srgb, var(--color-bg) 33%, transparent) 0%,
-      color-mix(in srgb, var(--color-bg) 75%, transparent) 75%,
+      color-mix(in srgb, var(--color-bg) 51%, transparent) 0%,
+      var(--color-bg) 75%,
       var(--color-bg) 100%
     );
 }
