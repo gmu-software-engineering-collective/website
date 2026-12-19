@@ -120,11 +120,6 @@ Start the server:
 
     python manage.py runserver
 
-    Open http://172.0.0.1:8000/admin/, log in, and add a project. A project is only returned by the API when **Published** is checked. It is unchecked by default.
-
-# 4. Get published projects
-
-    curl -i http://172.0.0.1:8000/api/projects
     Open http://127.0.0.1:8000/admin/, log in, and add a project. A project is only returned by the API when **Published** is checked. It is unchecked by default.
 
 # 4. Get published projects
