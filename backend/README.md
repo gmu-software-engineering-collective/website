@@ -75,4 +75,85 @@ Expected response:
 
 ## Run tests
 
-python manage.py test
+    python manage.py test
+
+## Backend CI
+
+A GitHub Actions workflow (`.github/workflows/backend-ci.yml`) automatically checks the Django backend. It runs on pull requests targeting `main` when files in `backend/` (or the workflow file itself) change.
+
+The check does four things, in order:
+
+1. Sets up Python 3.14.
+2. Installs dependencies from `requirements.txt`.
+3. Runs `python manage.py check` to catch configuration problems.
+4. Runs `python manage.py test` to run the test suite.
+
+### Why it uses a temporary database
+
+The Django tests need a real PostgreSQL database. The workflow starts a throwaway PostgreSQL container for each run and waits for its health check to pass before the tests begin. The database is deleted when the job ends, so tests never touch real data and don't depend on anyone's local setup.
+
+The database and Django settings in the workflow are test-only placeholder values. No real passwords, secret keys, or GitHub secrets are used.
+
+### Viewing results and failure logs
+
+1. Open your pull request and go to the **Checks** tab.
+2. Select the **Backend CI** workflow.
+3. If a step failed, click it to expand its log and read the error.
+
+Fix the problem, push again, and the check re-runs automatically.
+
+# Projects API
+
+## 1.  Apply migrations
+
+    python manage.py migrate
+
+# 2.  Create a local admin user
+
+    python manage.py createsuperuser
+
+    Enter a username, an optional email, and a password when prompted. This account exists only in your local database.
+
+# 3. Manage projects in Django Admin
+
+Start the server:
+
+    python manage.py runserver
+
+    Open http://127.0.0.1:8000/admin/, log in, and add a project. A project is only returned by the API when **Published** is checked. It is unchecked by default.
+
+# 4. Get published projects
+
+    curl -i http://127.0.0.1:8000/api/projects
+
+Expected response: `HTTP/1.1 200 OK` with a JSON object containing a `projects` list, newest first. Unpublished projects are not included.
+
+```json
+{
+  "projects": [
+    {
+      "title": "Example Project",
+      "slug": "example-project",
+      "summary": "A short summary.",
+      "description": "A longer description.",
+      "status": "planning",
+      "repository_url": "",
+      "created_at": "2026-11-13T12:00:00+00:00",
+      "updated_at": "2026-11-13T12:00:00+00:00"
+    }
+  ]
+}
+```
+
+The list is wrapped in a `projects` key so more fields can be added later without breaking clients. The route has no trailing slash, so `/api/projects/` returns `404`.
+
+`status` is one of `planning`, `in_progress`, or `completed`.
+
+# 5. Run the tests
+
+    python manage.py test
+
+
+The tests use a temporary database that Django creates and destroys automatically, so your local data is not affected. If you see `permission denied to create database`, give your PostgreSQL user permission in `psql postgres`:
+
+ALTER USER your_db_user CREATEDB;
