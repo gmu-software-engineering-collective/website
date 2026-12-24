@@ -41,6 +41,7 @@ Thumbs.db
 
 #Python
 *__pycache__/
+backend/staticfiles/
 
 #sqlite
 db.sqlite3

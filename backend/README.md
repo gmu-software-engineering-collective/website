@@ -34,7 +34,7 @@ Run the following SQL statements, replacing the placeholders with your own value
 
 ## 4. Configure environment variables
 
-Copy the example file and fill in your own values:
+Copy the example file and fill in your own values. Keep `DJANGO_DEBUG=True` for local development: debug is off unless it is set.
 
     cp .env.example .env
 
@@ -43,6 +43,7 @@ The file will look like this
      
     ```
     DJANGO_SECRET_KEY=your-secret-key-here
+    DJANGO_DEBUG=True
     POSTGRES_DB=your-database-name
     POSTGRES_USER=your-database-user
     POSTGRES_PASSWORD=your-database-password
@@ -157,3 +158,25 @@ The list is wrapped in a `projects` key so more fields can be added later withou
 The tests use a temporary database that Django creates and destroys automatically, so your local data is not affected. If you see `permission denied to create database`, give your PostgreSQL user permission in `psql postgres`:
 
 ALTER USER your_db_user CREATEDB;
+
+## Production settings
+
+Production reads its configuration from environment variables. Debug is off unless `DJANGO_DEBUG=True` is set, so never set it in production.
+
+| Variable | Example | Purpose |
+|---|---|---|
+| `DJANGO_SECRET_KEY` | a long random string | Required. Generate with `python -c "import secrets; print(secrets.token_urlsafe(50))"` |
+| `DATABASE_URL` | `postgresql://user:password@host:5432/dbname` | The production database. When set, it replaces the `POSTGRES_*` variables |
+| `DATABASE_SSL_REQUIRE` | `True` | Require SSL to the database (use when it is reached over the public internet) |
+| `DJANGO_ALLOWED_HOSTS` | `api.example.org` | Comma-separated hostnames the API answers to. On Render, the service's `onrender.com` hostname is added automatically |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://api.example.org` | Comma-separated origins allowed to submit forms (the admin login). The Render hostname is added automatically |
+
+Static files (the Django Admin's CSS and JS) are collected into `staticfiles/` and served by WhiteNoise. `.python-version` pins Python 3.14 for the host.
+
+Render web service (root directory `backend`):
+
+    # Build command
+    pip install -r requirements.txt && python manage.py collectstatic --no-input && python manage.py migrate
+
+    # Start command
+    gunicorn SWEClubSiteConfig.wsgi
