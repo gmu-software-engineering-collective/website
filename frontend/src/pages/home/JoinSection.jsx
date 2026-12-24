@@ -10,7 +10,7 @@ function JoinSection() {
           other GMU students.
         </p>
         <div className="button-row button-row--center">
-          <a className="button" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
+          <a className="btn-brutal" href={DISCORD_INVITE_URL} target="_blank" rel="noopener noreferrer">
             Join Our Discord
           </a>
         </div>
