@@ -100,15 +100,12 @@ export const START_HERE = [
   },
 ];
 
-// Upcoming workshops, in date order. These are EXAMPLES for the layout:
-// replace them with the real semester plan before launch.
+// Upcoming workshops, in date order. Empty until the semester plan is set:
+// the section then shows "No workshops scheduled yet" instead.
+// Add one per workshop, for example:
+// { date: "2027-01-28T18:00", title: "Git & GitHub flow", detail: "Your first real pull request", tag: "git", place: "Room TBA" },
 // date: local time as "YYYY-MM-DDTHH:MM", or null while the date is TBA.
-export const WORKSHOPS = [
-  { date: "2027-01-28T18:00", title: "Git & GitHub flow", detail: "Your first real pull request", tag: "git", place: "Room TBA" },
-  { date: "2027-02-11T18:00", title: "REST APIs", detail: "Build the first project endpoints", tag: "API", place: "Room TBA" },
-  { date: "2027-02-25T18:00", title: "Database design", detail: "Users, projects, and roles in PostgreSQL", tag: "SQL", place: "Room TBA" },
-  { date: "2027-03-11T18:00", title: "Testing", detail: "Unit and integration tests", tag: "test", place: "Room TBA" },
-];
+export const WORKSHOPS = [];
 
 // Club Design Document, section 1.3
 // color: each pod card's pastel fill
